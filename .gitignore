@@ -43,3 +43,12 @@ next-env.d.ts
 # ide
 .idea
 .vscode
+
+!.env.example
+/dist/
+/.data/
+/.tanstack/
+/test-results/
+/playwright-report/
+/artifacts/
+/content/legacy/

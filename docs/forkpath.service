@@ -1,0 +1,23 @@
+[Unit]
+Description=Forkpath
+After=network-online.target
+
+[Service]
+Type=simple
+User=forkpath
+Group=forkpath
+WorkingDirectory=/srv/forkpath/releases/current
+Environment=NODE_ENV=production
+Environment=PATH=/srv/forkpath/releases/current/.runtime/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/srv/forkpath/releases/current/.runtime/bin/node --env-file=/srv/forkpath/shared/.env scripts/serve.mjs
+Restart=on-failure
+RestartSec=4
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/srv/forkpath/shared/data
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

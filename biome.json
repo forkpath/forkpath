@@ -6,7 +6,8 @@
 		"useIgnoreFile": true
 	},
 	"files": {
-		"ignoreUnknown": true
+		"ignoreUnknown": true,
+		"includes": ["**", "!!**/routeTree.gen.ts"]
 	},
 	"formatter": {
 		"enabled": true,
@@ -33,7 +34,7 @@
 			"correctness": {
 				"useExhaustiveDependencies": "off",
 				"noUnusedImports": "error",
-				"noUnusedFunctionParameters": "warn"
+				"noUnusedFunctionParameters": "error"
 			},
 			"style": {
 				"noUnusedTemplateLiteral": {
@@ -41,7 +42,7 @@
 					"fix": "safe"
 				},
 				"noNonNullAssertion": "off",
-				"useBlockStatements": "warn"
+				"useBlockStatements": "off"
 			}
 		}
 	},
@@ -72,7 +73,7 @@
 			"enabled": true
 		},
 		"linter": {
-			"enabled": true
+			"enabled": false
 		}
 	}
 }
