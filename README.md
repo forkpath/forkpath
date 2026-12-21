@@ -100,6 +100,6 @@ pnpm audit
 
 [Verify and release](https://github.com/forkpath/forkpath/actions/workflows/ci.yml) 在 PR 和 main 推送时验证代码、生产构建、浏览器交互及本机性能。仓库变量 `AUTO_DEPLOY=true` 时，main 通过验证即自动发布，也可以在 main 手动选择 `deploy`。PR 无法使用生产环境。需要暂时停发时将 `AUTO_DEPLOY` 设为 `false`，已开始的发布继续执行。
 
-服务器只从本仓库拉取 main，并在构建前和切换前核对提交。每个版本独立绑定由管理员从 nvm 导出的 Node 和 pnpm。发布会验证 CDN，备份数据库，并在本机与公网核对版本和站点地图。失败时尝试恢复上一版，详见[操作手册](docs/operations.md)。
+服务器只从本仓库拉取 main，并在构建前和切换前核对提交。每个版本独立绑定由管理员从 nvm 导出的 Node 和 pnpm。发布会验证 CDN，备份数据库，并在本机与公网核对版本和站点地图。失败时尝试恢复上一版。
 
-详见[资源与权限清单](docs/resources.md)、[部署和恢复](docs/operations.md)、[性能验证](docs/performance.md)与[生成素材说明](docs/art.md)。
+部署配置见[生产环境变量模板](docs/production.env.example)和 [systemd 服务配置](docs/forkpath.service)。[本机预览配置](docs/10-loopback-preview.conf)仅用于隔离预览，正式发布前需移除该覆盖配置。

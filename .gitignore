@@ -52,3 +52,7 @@ next-env.d.ts
 /playwright-report/
 /artifacts/
 /content/legacy/
+
+# Keep local documentation out of Git while tracking deployment templates.
+/docs/**/*.md
+/docs/**/*.mdx
